@@ -32,6 +32,9 @@ using namespace mlir;
 
 namespace onnx_mlir {
 
+std::unique_ptr<mlir::Pass> createLowerKrnlGlobalPass();
+std::unique_ptr<mlir::Pass> createONNXToOneDNNPass();
+
 void registerOMPasses(int optLevel) {
   // All passes implemented within onnx-mlir should register within this
   // function to make themselves available as a command-line option.
@@ -80,6 +83,14 @@ void registerOMPasses(int optLevel) {
 
   mlir::registerPass([]() -> std::unique_ptr<mlir::Pass> {
     return createONNXPreKrnlVerifyPass();
+  });
+
+  mlir::registerPass([]() -> std::unique_ptr<mlir::Pass> {
+    return createONNXToOneDNNPass();
+  });
+
+  mlir::registerPass([]() -> std::unique_ptr<mlir::Pass> {
+    return createLowerKrnlGlobalPass();
   });
 
   mlir::registerPass([]() -> std::unique_ptr<mlir::Pass> {
