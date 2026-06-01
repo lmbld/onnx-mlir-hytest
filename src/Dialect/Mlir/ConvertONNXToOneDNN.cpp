@@ -2134,16 +2134,16 @@ struct ONNXToOneDNNPass
     // Define conversion patterns
     RewritePatternSet patterns(context);
     patterns.add<ConvOpLowering>(context);
-    patterns.add<BatchMatMul4DOpLowering>(context);
-    patterns.add<BatchMatMulOpLowering>(context);
-    patterns.add<MatMulOpLowering>(context);
-    patterns.add<MaxPoolOpLowering>(context);
-    patterns.add<AvgPoolOpLowering>(context);
+    // HY conv-only disable: patterns.add<BatchMatMul4DOpLowering>(context);
+    // HY conv-only disable: patterns.add<BatchMatMulOpLowering>(context);
+    // HY conv-only disable: patterns.add<MatMulOpLowering>(context);
+    // HY conv-only disable: patterns.add<MaxPoolOpLowering>(context);
+    // HY conv-only disable: patterns.add<AvgPoolOpLowering>(context);
     // patterns.add<ReduceMeanOpLowering>(context);
-    patterns.add<ReduceMeanGeneralOpLowering>(context);
-    patterns.add<SoftmaxOpLowering>(context);
-    patterns.add<GemmOpLowering>(context);
-    patterns.add<ReduceSumOpLowering>(context);
+    // HY conv-only disable: patterns.add<ReduceMeanGeneralOpLowering>(context);
+    // HY conv-only disable: patterns.add<SoftmaxOpLowering>(context);
+    // HY conv-only disable: patterns.add<GemmOpLowering>(context);
+    // HY conv-only disable: patterns.add<ReduceSumOpLowering>(context);
     
     // Apply patterns
     ConversionTarget target(*context);
@@ -2153,13 +2153,13 @@ struct ONNXToOneDNNPass
     target.addLegalOp<arith::IndexCastOp>();
     
     target.addIllegalOp<mlir::ONNXConvOp>();
-    target.addIllegalOp<mlir::ONNXMatMulOp>();
-    target.addIllegalOp<mlir::ONNXMaxPoolSingleOutOp>();
-    target.addIllegalOp<mlir::ONNXAveragePoolOp>();
-    target.addIllegalOp<mlir::ONNXReduceMeanV13Op>();
-    target.addIllegalOp<mlir::ONNXSoftmaxOp>();
-    target.addIllegalOp<mlir::ONNXGemmOp>();
-    target.addIllegalOp<mlir::ONNXReduceSumV11Op>();
+    // HY conv-only disable: target.addIllegalOp<mlir::ONNXMatMulOp>();
+    // HY conv-only disable: target.addIllegalOp<mlir::ONNXMaxPoolSingleOutOp>();
+    // HY conv-only disable: target.addIllegalOp<mlir::ONNXAveragePoolOp>();
+    // HY conv-only disable: target.addIllegalOp<mlir::ONNXReduceMeanV13Op>();
+    // HY conv-only disable: target.addIllegalOp<mlir::ONNXSoftmaxOp>();
+    // HY conv-only disable: target.addIllegalOp<mlir::ONNXGemmOp>();
+    // HY conv-only disable: target.addIllegalOp<mlir::ONNXReduceSumV11Op>();
     
     if (failed(applyPartialConversion(moduleOp, target, std::move(patterns)))) {
       signalPassFailure();

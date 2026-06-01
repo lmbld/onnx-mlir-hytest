@@ -540,6 +540,12 @@ int64_t DimAnalysis::build(DimT d, int64_t setID) {
 }
 
 void DimAnalysis::buildFunctionArgsRes(func::FuncOp funcOp) {
+  // Skip external function declarations. Runtime C ABI functions inserted by
+  // custom lowering passes have no body region, so DimAnalysis must not inspect
+  // their entry block or terminator.
+  if (funcOp.isExternal())
+    return;
+
   // If dim_params are available, try to group dims using dim_params because
   // dimensions wih the same dim_param are supposed to be the same at runtime.
 
